@@ -1,0 +1,22 @@
+name: NovaGuard
+version: 1.0.0
+main: de.novaguard.NovaGuard
+api-version: '1.21.11'
+description: Anticheat mit Team-Meldungen
+
+commands:
+  novaguard:
+    description: NovaGuard Befehle
+    aliases: [ng]
+    usage: /ng help
+
+permissions:
+  novaguard.alerts:
+    description: Bekommt die Anticheat-Meldungen
+    default: op
+  novaguard.admin:
+    description: Darf info, tp, reset und reload nutzen
+    default: op
+  novaguard.bypass:
+    description: Wird nicht geprüft
+    default: false

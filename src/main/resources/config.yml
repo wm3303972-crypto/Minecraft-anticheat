@@ -1,0 +1,216 @@
+# NovaGuard Einstellungen. Nach Änderungen: /ng reload
+prefix: "&8[&bNovaGuard&8] &r"
+
+# Wie lange bis dieselbe Meldung für denselben Spieler wieder kommt
+alert-cooldown-seconds: 15
+# Alle X Sekunden verfällt 1 Verstoßpunkt
+violation-decay-seconds: 20
+# Meldungen zusätzlich in plugins/NovaGuard/alerts.log speichern
+log-to-file: true
+
+# Für jeden Check:
+#   enabled     an / aus
+#   alert-vl    ab wie vielen Verstoßpunkten das Team eine Meldung bekommt
+#   cancel      true = Aktion wird verhindert (Zurücksetzen / Schlag zählt nicht)
+#   cancel-vl   ab wie vielen Punkten verhindert wird
+#   punish-vl   ab wie vielen Punkten der Befehl unten läuft (0 = nie)
+#   punish      z.B. "kick {player} Unfaire Hilfsmittel"
+checks:
+  fly:
+    enabled: true
+    alert-vl: 4
+    cancel: true
+    cancel-vl: 2
+    punish-vl: 0
+    punish: ""
+    message: "&e{player} &7scheint zu &cfliegen&7. Ich würde mal nachschauen. &8({detail})"
+  speed:
+    enabled: true
+    max-blocks-per-second: 9.0
+    alert-vl: 3
+    cancel: true
+    cancel-vl: 2
+    punish-vl: 0
+    punish: ""
+    message: "&e{player} &7ist auffällig &cschnell&7 unterwegs. &8({detail})"
+  nofall:
+    enabled: true
+    alert-vl: 3
+    cancel: false
+    cancel-vl: 3
+    punish-vl: 0
+    punish: ""
+    message: "&e{player} &7umgeht vielleicht den &cFallschaden&7. &8({detail})"
+  jesus:
+    enabled: true
+    alert-vl: 2
+    cancel: true
+    cancel-vl: 2
+    punish-vl: 0
+    punish: ""
+    message: "&e{player} &7läuft anscheinend &cüber Wasser/Lava&7. &8({detail})"
+  timer:
+    enabled: true
+    alert-vl: 3
+    cancel: true
+    cancel-vl: 3
+    punish-vl: 0
+    punish: ""
+    message: "&e{player} &7sendet zu viele Bewegungen (&cTimer&7). &8({detail})"
+  reach:
+    enabled: true
+    leniency: 0.6
+    alert-vl: 4
+    cancel: true
+    cancel-vl: 1
+    punish-vl: 0
+    punish: ""
+    message: "&e{player} &7schlägt auffällig &cweit&7. &8({detail})"
+  angle:
+    enabled: true
+    max-degrees: 100
+    alert-vl: 4
+    cancel: true
+    cancel-vl: 2
+    punish-vl: 0
+    punish: ""
+    message: "&e{player} &7trifft Gegner ohne hinzusehen (&cKillAura&7?). &8({detail})"
+  walls:
+    enabled: true
+    alert-vl: 4
+    cancel: true
+    cancel-vl: 1
+    punish-vl: 0
+    punish: ""
+    message: "&e{player} &7schlägt &cdurch Wände&7. &8({detail})"
+  multiaura:
+    enabled: true
+    alert-vl: 2
+    cancel: true
+    cancel-vl: 1
+    punish-vl: 0
+    punish: ""
+    message: "&e{player} &7trifft mehrere Gegner gleichzeitig (&cKillAura&7?). &8({detail})"
+  autoclicker:
+    enabled: true
+    max-cps: 22
+    alert-vl: 3
+    cancel: false
+    cancel-vl: 3
+    punish-vl: 0
+    punish: ""
+    message: "&e{player} &7klickt auffällig schnell (&cAutoClicker&7?). &8({detail})"
+  fastbreak:
+    enabled: true
+    alert-vl: 4
+    cancel: true
+    cancel-vl: 2
+    punish-vl: 0
+    punish: ""
+    message: "&e{player} &7baut Blöcke &czu schnell &7ab. &8({detail})"
+  blockreach:
+    enabled: true
+    alert-vl: 3
+    cancel: true
+    cancel-vl: 1
+    punish-vl: 0
+    punish: ""
+    message: "&e{player} &7baut Blöcke aus &czu großer Entfernung &7ab. &8({detail})"
+  nuker:
+    enabled: true
+    max-per-second: 15
+    alert-vl: 2
+    cancel: true
+    cancel-vl: 1
+    punish-vl: 0
+    punish: ""
+    message: "&e{player} &7baut extrem viele Blöcke gleichzeitig ab (&cNuker&7?). &8({detail})"
+  fastplace:
+    enabled: true
+    max-per-second: 14
+    alert-vl: 3
+    cancel: true
+    cancel-vl: 2
+    punish-vl: 0
+    punish: ""
+    message: "&e{player} &7platziert Blöcke &czu schnell&7. &8({detail})"
+  scaffold:
+    enabled: true
+    alert-vl: 4
+    cancel: true
+    cancel-vl: 3
+    punish-vl: 0
+    punish: ""
+    message: "&e{player} &7baut unter sich, ohne hinzusehen (&cScaffold&7?). &8({detail})"
+  xray:
+    enabled: true
+    alert-vl: 1
+    cancel: false
+    cancel-vl: 0
+    punish-vl: 0
+    punish: ""
+    message: "&e{player} &7hat auffällig viele &cErze &7abgebaut. Ich würde mal nachschauen. &8({detail})"
+
+  tunnel:
+    enabled: true
+    alert-vl: 1
+    cancel: false
+    cancel-vl: 0
+    punish-vl: 0
+    punish: ""
+    message: "&e{player} &7hat sich &cauffällig &7zu Erzen gegraben. Ich würde mal nachschauen. &8({detail})"
+
+# Anti-ESP: Spieler hinter Wänden werden gar nicht an den Client geschickt.
+# Achtung: versteckte Spieler fehlen so lange auch in der Tab-Liste.
+anti-esp:
+  enabled: true
+  # So nah ist man immer sichtbar
+  always-visible-distance: 6
+  max-distance: 128
+  check-every-ticks: 3
+  # Erst verstecken, wenn so lange kein Sichtkontakt war
+  hide-delay-ms: 750
+
+# Anti-Xray: nutzt das in Paper eingebaute System. Wirkt erst nach einem Neustart.
+anti-xray:
+  # Beim Start selbst einschalten, falls es noch aus ist (mit Sicherungskopie)
+  auto-setup: true
+  # Auch Erze in Höhlen verstecken. Bei FPS-Problemen auf false, dann /ng antixray
+  hide-cave-ores: true
+
+# Grabweg-Analyse: wie gezielt hat sich jemand zu den Erzen gegraben?
+path-analysis:
+  # Welche Erz-Gruppen (von unten) bewertet werden
+  groups: [diamond, debris, emerald]
+  # So viele versteckte Adern braucht es, bevor bewertet wird
+  min-veins: 3
+  # Ab so viel Prozent gibt es eine eigene Meldung
+  alert-score: 70
+  window-minutes: 30
+
+# Erz-Überwachung (X-Ray Verdacht)
+ores:
+  window-minutes: 10
+  # So viele Erze insgesamt (alle Gruppen unten zusammen) lösen auch eine Meldung aus
+  total-max: 120
+  groups:
+    diamond:
+      name: "Diamanterz"
+      max: 16
+      blocks: [DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE]
+    debris:
+      name: "Antiker Schrott"
+      max: 6
+      blocks: [ANCIENT_DEBRIS]
+    emerald:
+      name: "Smaragderz"
+      max: 10
+      blocks: [EMERALD_ORE, DEEPSLATE_EMERALD_ORE]
+    gold:
+      name: "Golderz"
+      max: 40
+      blocks: [GOLD_ORE, DEEPSLATE_GOLD_ORE]
+    iron:
+      name: "Eisenerz"
+      max: 96
+      blocks: [IRON_ORE, DEEPSLATE_IRON_ORE]
